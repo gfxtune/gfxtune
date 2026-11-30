@@ -862,6 +862,15 @@ private Q_SLOTS:
         QCOMPARE(envValue(plan, QStringLiteral("LSFGVK_CONFIG")), c.lsfgConfigPath);
         QCOMPARE(envValue(plan, QStringLiteral("LSFGVK_PROFILE")), QStringLiteral("gfxtune"));
         QVERIFY(plan.applied.contains(QStringLiteral("Frame generation 3× (lsfg-vk)")));
+        // Loaded by name, after every implicit layer: after gfxtune's.
+        QCOMPARE(envValue(plan, QStringLiteral("DISABLE_LSFGVK")), QStringLiteral("1"));
+        QCOMPARE(envValue(plan, QStringLiteral("VK_INSTANCE_LAYERS")), QStringLiteral("VK_LAYER_LSFGVK_frame_generation"));
+        LaunchContext layers = c;
+        layers.environment.insert(QStringLiteral("VK_INSTANCE_LAYERS"), QStringLiteral("VK_LAYER_MESA_anti_lag"));
+        QCOMPARE(envValue(planLaunch(s, layers), QStringLiteral("VK_INSTANCE_LAYERS")),
+                 QStringLiteral("VK_LAYER_MESA_anti_lag:VK_LAYER_LSFGVK_frame_generation"));
+        layers.environment.insert(QStringLiteral("VK_INSTANCE_LAYERS"), QStringLiteral("VK_LAYER_LSFGVK_frame_generation:VK_LAYER_x"));
+        QVERIFY(!setsEnv(planLaunch(s, layers), QStringLiteral("VK_INSTANCE_LAYERS")));
         // lsfg-vk paces its frames with vertical sync, which it turns on itself.
         QVERIFY(!setsEnv(plan, QStringLiteral("MESA_VK_WSI_PRESENT_MODE")));
         QVERIFY(!setsEnv(plan, QStringLiteral("vblank_mode")));

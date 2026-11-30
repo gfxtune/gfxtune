@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 gfxtune contributors
+
+name: Test report
+description: How gfxtune did on your system, whether everything worked or not.
+labels: [test report]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Thank you for testing. A report helps even when everything worked:
+        it tells us gfxtune runs on that card and those games. For anything
+        that went wrong, a separate bug report with the steps helps most.
+  - type: input
+    id: version
+    attributes:
+      label: gfxtune version
+      description: The output of `gfxtune --version`.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: Distribution and kernel (`uname -r`), graphics card, Mesa version, screen resolution and refresh rate.
+      placeholder: CachyOS, kernel 7.1.4-1-cachyos, Radeon RX 6800, Mesa 26.2.6, 2560×1440 at 165 Hz
+    validations:
+      required: true
+  - type: checkboxes
+    id: tried
+    attributes:
+      label: What you tried
+      options:
+        - label: Settings for all games (the All Games page)
+        - label: A game's own settings
+        - label: In-game filters (anti-aliasing, sharpening, colour)
+        - label: Frame rate cap
+        - label: Performance measuring and the card panel
+        - label: gamescope, upscaling or supersampling
+        - label: FSR 4
+        - label: Frame generation (lsfg-vk with Lossless Scaling)
+  - type: textarea
+    id: games
+    attributes:
+      label: Games
+      description: The games you tried, how each runs (native or which Proton), and what worked or not in each.
+      placeholder: |
+        Cyberpunk 2077 (proton-cachyos): filters and frame cap worked
+        Hollow Knight (native): measuring worked, the cap did not hold
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: What was unclear, what you missed, or what you would change.

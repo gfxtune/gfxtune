@@ -258,6 +258,18 @@ private:
         } else {
             m_plan.environment.append({QStringLiteral("LSFGVK_CONFIG"), m_context.lsfgConfigPath});
             m_plan.environment.append({QStringLiteral("LSFGVK_PROFILE"), QLatin1String(framegen::ProfileName)});
+            // The Vulkan loader orders implicit layers by how it finds their
+            // files, which inside Steam's container is random. Loaded by
+            // name instead, lsfg-vk comes after every implicit layer: gfxtune's
+            // caps and measures the frames the game draws, and lsfg-vk adds
+            // its frames after that.
+            m_plan.environment.append({QStringLiteral("DISABLE_LSFGVK"), QStringLiteral("1")});
+            const QString layers = m_context.environment.value(QStringLiteral("VK_INSTANCE_LAYERS"));
+            const QString lsfgVk = QLatin1String(framegen::LayerName);
+            if (!layers.split(QLatin1Char(':')).contains(lsfgVk)) {
+                m_plan.environment.append(
+                    {QStringLiteral("VK_INSTANCE_LAYERS"), layers.isEmpty() ? lsfgVk : layers + QLatin1Char(':') + lsfgVk});
+            }
             m_plan.frameGeneration = true;
             m_plan.applied.append(i18n("Frame generation %1× (lsfg-vk)", m_s.frameGeneration));
         }

@@ -46,8 +46,8 @@ QString frameGenerationMissing(const SystemInfo &system)
 QString frameGenerationCredit()
 {
     return i18n(
-        "By lsfg-vk (lsfg-vk.dev), installed separately, with Lossless Scaling's frame generation. Turning it off takes effect "
-        "the next time the game starts.");
+        "Experimental: not yet tried with Lossless Scaling itself. By lsfg-vk (lsfg-vk.dev), installed separately, with Lossless "
+        "Scaling's frame generation. Turning it off takes effect the next time the game starts.");
 }
 
 } // namespace

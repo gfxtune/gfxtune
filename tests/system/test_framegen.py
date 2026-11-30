@@ -78,8 +78,9 @@ def test_lsfg_vk_reads_gfxtunes_settings_for_the_game(steam, games, home, tmp_pa
     assert "Frame generation 3× (lsfg-vk)" in home.last_launch(GAME)["applied"]
 
     # gfxtune's layer caps and measures the frames the game draws, before
-    # lsfg-vk adds its own: the Vulkan loader reads /etc, where gfxtune's
-    # manifest is, before /usr/share, where lsfg-vk's is.
+    # lsfg-vk adds its own. Both manifests are in one folder here, as inside
+    # Steam's container, where the loader reads them in random order:
+    # gfxtune-run loads lsfg-vk by name, after every implicit layer.
     assert "vkCreateDevice layer callstack setup to:" in log, log[-3000:]
     stack = log.split("vkCreateDevice layer callstack setup to:", 1)[1]
     order = re.findall(r"VK_LAYER_(GFXTUNE_filters|LSFGVK_frame_generation)", stack)

@@ -1190,7 +1190,8 @@ private Q_SLOTS:
         QVERIFY(note().note.contains(QLatin1String("let Steam finish updating it")));
         system.losslessScaling.dll = QStringLiteral("/lib/Lossless Scaling/lsfg-vk.dll");
         QVERIFY(note().available);
-        QVERIFY(note().note.startsWith(QLatin1String("By lsfg-vk (lsfg-vk.dev)")));
+        QVERIFY(note().note.startsWith(QLatin1String("Experimental: ")));
+        QVERIFY(note().note.contains(QLatin1String("By lsfg-vk (lsfg-vk.dev)")));
 
         // Where lsfg-vk cannot work, or the user set it up themselves.
         QVERIFY(!availabilityFor(game(Runtime::Unknown, {}), s, system).frameGeneration.available);
